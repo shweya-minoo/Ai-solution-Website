@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        /* Body Padding to Prevent Overlap */
+body {
+    padding-top: 140px; /* Adjusted to account for both nav and nav-bar */
+}
+        /* Fixed Navigation Bar (Below the Fixed Nav) */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    position: fixed; /* Fixed below the nav */
+    top: 80px; /* Position it below the fixed nav */
+    left: 0;
+    width: 100%;
+    z-index: 999; /* Ensure it stays below the fixed nav */
+    height: 30px; /* Set a fixed height for the nav-bar */
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: #48601C;
+    font-size: 1rem; /* Base font size */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-bar a:hover {
+    background-color: #48601C;
+    color: #e9ecef;
+}
+  /* Event Item */
+.event-item {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.event-item .btn {
+    display: inline-block;
+    background-color: #48601C;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.event-item .btn:hover {
+    background-color: #3a4d16;
+}
+
+/* Detailed Description */
+.detailed-description {
+    background-color: #fff;
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 65px auto;
+}
+
+.detailed-description .image-container img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.detailed-description .features-list,
+.detailed-description .transform-list {
+    list-style: none;
+    padding: 0;
+}
+
+.detailed-description .features-list li,
+.detailed-description .transform-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.detailed-description .features-list i,
+.detailed-description .transform-list i {
+    margin-right: 10px;
+    color: #48601C;
+    font-size: 1.2rem;
+}
+
+.detailed-description .cta {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.detailed-description .cta .btn {
+    background-color: #48601C;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.detailed-description .cta .btn:hover {
+    background-color: #3a4d16;
+}
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="AI Solutions Logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </nav>
+ <!-- Second Navigation Bar -->
+ <div class="nav-bar">
+    <!-- Back to Blog Button (Left Side) -->
+    <a href="blog.html">
+        <span>Back to Blog</span>
+    </a> 
+</div>
+
+
+
+    <div class="detailed-description">
+        <div class="content">
+            <h1>New Software Launch: AI Vision Pro</h1>
+            <p><strong>Release Date:</strong> October 30, 2026</p>
+
+            <!-- Image -->
+            <div class="image-container">
+                <img src="img/aipv.jpg" alt="AI Vision Pro">
+            </div>
+
+            <!-- Description -->
+            <p>We’re thrilled to announce the launch of our latest innovation, <strong>AI Vision Pro</strong>—a cutting-edge, AI-powered image recognition software designed to revolutionize how businesses analyze and utilize visual data. Whether you’re in retail, healthcare, manufacturing, or any other industry, AI Vision Pro is here to help you automate processes, gain deeper insights, and drive efficiency like never before.</p>
+
+            <!-- Key Features with Icons -->
+            <h2>Key Features of AI Vision Pro</h2>
+            <ul class="features-list">
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>High Accuracy:</strong> Leverages state-of-the-art deep learning algorithms to deliver precise and reliable results.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Real-Time Analysis:</strong> Processes visual data in real-time, enabling instant decision-making and action.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Customizable Solutions:</strong> Tailored to meet the specific needs of your business.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Easy Integration:</strong> Seamlessly integrates with your existing systems and workflows.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Scalable and Secure:</strong> Designed to grow with your business, handling increasing volumes of data securely.
+                </li>
+            </ul>
+
+            <!-- How It Transforms Your Business -->
+            <h2>How AI Vision Pro Can Transform Your Business</h2>
+            <ul class="transform-list">
+                <li>
+                    <i class="fas fa-robot"></i>
+                    <strong>Automate Visual Data Analysis:</strong> Saves time and reduces human error while delivering accurate insights.
+                </li>
+                <li>
+                    <i class="fas fa-eye"></i>
+                    <strong>Enhance Quality Control:</strong> Detects defects and inconsistencies in real-time.
+                </li>
+                <li>
+                    <i class="fas fa-users"></i>
+                    <strong>Improve Customer Experiences:</strong> Analyzes customer interactions for personalized marketing.
+                </li>
+                <li>
+                    <i class="fas fa-boxes"></i>
+                    <strong>Optimize Inventory Management:</strong> Tracks inventory levels and predicts demand.
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- Chatbot Icon and Chatbox -->
+    <div class="chatbot-icon" onclick="toggleChatbox()">
+        <img src="img/chat.png" alt="AI Chatbot">
+    </div>
+    <div class="chatbox" id="chatbox">
+        <div class="chatbox-header">
+            <img src="img/chat.png" alt="AI Chatbot" width="50px" height="50px">
+            <h3>AI Chatbot</h3>
+            <button onclick="toggleChatbox()">×</button>
+        </div>
+        <div class="chatbox-body" id="chatbox-body">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="chatbox-input">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Address Section -->
+            <div class="footer-section">
+                <h3>Address</h3>
+                <p>Sunderland<br>United Kingdom</p>
+            </div>
+
+            <!-- Contact Us Section -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+                <p>📞 Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+            </div>
+
+            <!-- Services Section -->
+            <div class="footer-section">
+                <h3>Industries</h3>
+                <ul>
+                    <li>Healthcare</li>
+                    <li>Finance</li>
+                    <li>Retail & E-commerce</li>
+                    <li>Manufacturing</li>
+                    <li>Education</li>
+                </ul>
+            </div>
+
+            <!-- Quick Menu Section -->
+            <div class="footer-section">
+                <h3>Quick Menu</h3>
+                <ul>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Copyright and Office Location -->
+            <div class="footer-bottom">
+                <p>©2025 Ai Solutions Limited is a company registered in Sunderland</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>

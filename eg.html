@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Roboto', sans-serif;
+    }
+    .sidebar {
+      height: 100vh;
+      background-color: #48601C;
+      color: #fff;
+      padding: 20px;
+    }
+    .sidebar a {
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar a:hover {
+      background-color: #3a4c16;
+      color: #FFFBEB;
+    }
+    .navbar {
+      background-color: #48601C;
+      color: #fff;
+    }
+    .navbar .fa-user {
+      cursor: pointer;
+    }
+    .content {
+      padding: 20px;
+    }
+    .card {
+      margin-bottom: 20px;
+    }
+    .status-follow-up {
+      border: 2px solid green;
+      padding: 5px;
+      border-radius: 5px;
+      color: green;
+    }
+    .status-in-progress {
+      border: 2px solid red;
+      padding: 5px;
+      border-radius: 5px;
+      color: red;
+    }
+    .floating-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      z-index: 1000;
+      display: none;
+    }
+    .hidden {
+      display: none;
+    }
+    .table {
+      border: none;
+    }
+    .table th, .table td {
+      border: none;
+    }
+    .pagination {
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .options-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .options-dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 1;
+      right: 0;
+      min-width: 120px;
+    }
+    .options-dropdown-content a {
+      color: #000;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: block;
+    }
+    .options-dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+    .options-dropdown:hover .options-dropdown-content {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="logo.png" alt="Logo" width="40" height="40"> <!-- Replace with your logo -->
+      </a>
+      <div class="ms-auto">
+        <span>Customer Feedback</span>
+        <i class="fas fa-user ms-3" onclick="toggleAdminMenu()"></i>
+        <!-- Admin Login Dropdown -->
+        <div id="adminMenu" style="display: none; position: absolute; right: 20px; background: white; padding: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+          <form id="adminLoginForm">
+            <input type="text" placeholder="Username" class="form-control mb-2" required>
+            <input type="password" placeholder="Password" class="form-control mb-2" required>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-2 sidebar">
+        <a href="#" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#" onclick="showSection('queries')"><i class="fas fa-question-circle"></i> Queries</a>
+        <a href="#" onclick="showSection('solutions')"><i class="fas fa-lightbulb"></i> Solutions</a>
+        <a href="#" onclick="showSection('services')"><i class="fas fa-cogs"></i> Services</a>
+        <a href="#" onclick="showSection('blog')"><i class="fas fa-blog"></i> Blog</a>
+        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10 content">
+        <!-- Customer Queries -->
+        <div id="queries" class="hidden">
+          <h2>Customer Queries</h2>
+          <!-- Search and Filter -->
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <input type="text" class="form-control" placeholder="Search by Name or Company" id="searchQuery">
+            </div>
+            <div class="col-md-4">
+              <select class="form-control" id="filterStatus">
+                <option value="">Filter by Status</option>
+                <option value="Follow Up">Follow Up</option>
+                <option value="In Progress">In Progress</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100" onclick="downloadCSV()"><i class="fas fa-download"></i> Download CSV</button>
+            </div>
+          </div>
+          <!-- Table -->
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Job Description</th>
+                <th>Company Name</th>
+                <th>Action</th>
+                <th>Options</th>
+              </tr>
+            </thead>
+            <tbody id="queryTableBody">
+              <!-- Example Row -->
+              <tr>
+                <td>John Doe</td>
+                <td>New York</td>
+                <td>2023-10-01</td>
+                <td>Website Development</td>
+                <td>ABC Corp</td>
+                <td><span class="status-in-progress">In Progress</span></td>
+                <td>
+                  <div class="options-dropdown">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <div class="options-dropdown-content">
+                      <a href="#" onclick="viewDetails(event)"><i class="fas fa-eye"></i> View</a>
+                      <a href="#" onclick="editQuery(event)"><i class="fas fa-edit"></i> Edit</a>
+                      <a href="#" onclick="deleteQuery(event)"><i class="fas fa-trash"></i> Delete</a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button class="btn btn-primary"><i class="fas fa-chevron-left"></i></button>
+    <button class="btn btn-primary">1</button>
+    <button class="btn btn-primary">2</button>
+    <button class="btn btn-primary">3</button>
+    <button class="btn btn-primary"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Floating Card for Customer Details -->
+  <div class="floating-card" id="detailsCard">
+    <i class="fas fa-times float-end" onclick="closeDetails()" style="cursor: pointer;"></i>
+    <h4>Customer Details</h4>
+    <p><strong>Name:</strong> <span id="detailName"></span></p>
+    <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+    <p><strong>Date:</strong> <span id="detailDate"></span></p>
+    <p><strong>Job Description:</strong> <span id="detailJob"></span></p>
+    <p><strong>Company Name:</strong> <span id="detailCompany"></span></p>
+    <div class="mt-3">
+      <button class="btn btn-success" onclick="changeStatus('Follow Up')">Follow Up</button>
+      <button class="btn btn-warning" onclick="changeStatus('In Progress')">In Progress</button>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="floating-card" id="deleteModal">
+    <h4>Are you sure?</h4>
+    <p>Do you want to delete this information?</p>
+    <div class="mt-3">
+      <button class="btn btn-danger" onclick="confirmDelete()">Yes</button>
+      <button class="btn btn-secondary" onclick="closeDeleteModal()">No</button>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script>
+    // Toggle Admin Menu
+    function toggleAdminMenu() {
+      const adminMenu = document.getElementById('adminMenu');
+      adminMenu.style.display = adminMenu.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Show Section
+    function showSection(sectionId) {
+      const sections = ['dashboard', 'queries', 'solutions', 'services', 'blog'];
+      sections.forEach((id) => {
+        const section = document.getElementById(id);
+        if (id === sectionId) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+    }
+
+    // View Customer Details
+    function viewDetails(event) {
+      const row = event.target.closest('tr');
+      document.getElementById('detailName').textContent = row.cells[0].textContent;
+      document.getElementById('detailLocation').textContent = row.cells[1].textContent;
+      document.getElementById('detailDate').textContent = row.cells[2].textContent;
+      document.getElementById('detailJob').textContent = row.cells[3].textContent;
+      document.getElementById('detailCompany').textContent = row.cells[4].textContent;
+      document.getElementById('detailsCard').style.display = 'block';
+    }
+
+    // Close Details Card
+    function closeDetails() {
+      document.getElementById('detailsCard').style.display = 'none';
+    }
+
+    // Change Status
+    function changeStatus(status) {
+      const row = document.querySelector('#detailsCard').closest('tr');
+      row.querySelector('td:nth-child(6)').innerHTML = `<span class="status-${status.toLowerCase().replace(' ', '-')}">${status}</span>`;
+      closeDetails();
+    }
+
+    // Delete Query
+    let rowToDelete;
+    function deleteQuery(event) {
+      rowToDelete = event.target.closest('tr');
+      document.getElementById('deleteModal').style.display = 'block';
+    }
+
+    // Confirm Delete
+    function confirmDelete() {
+      rowToDelete.remove();
+      closeDeleteModal();
+    }
+
+    // Close Delete Modal
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').style.display = 'none';
+    }
+
+    // Download CSV
+    function downloadCSV() {
+      const rows = document.querySelectorAll('#queryTableBody tr');
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "Name,Location,Date,Job Description,Company Name,Action\n"; // Header
+      rows.forEach((row) => {
+        const cells = row.querySelectorAll('td');
+        const rowData = Array.from(cells).map((cell) => cell.textContent).join(',');
+        csvContent += rowData + "\n";
+      });
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'customer_queries.csv');
+      document.body.appendChild(link);
+      link.click();
+    }
+  </script>
+</body>
+</html>

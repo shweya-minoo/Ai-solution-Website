@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AI Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px;
+        }
+
+        h2 {
+            color: #48601C;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Contact Form Section */
+        .contact-form-wrapper {
+            border-top: 2px solid #48601C;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-row-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .floating-label-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .floating-label-wrapper label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1rem;
+            color: #999;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .floating-label-wrapper input:focus + label,
+        .floating-label-wrapper input:not(:placeholder-shown) + label,
+        .floating-label-wrapper select:focus + label,
+        .floating-label-wrapper select:not(:placeholder-shown) + label,
+        .floating-label-wrapper textarea:focus + label,
+        .floating-label-wrapper textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 5px;
+            font-size: 12px;
+            color: #48601C;
+        }
+
+        .floating-label-wrapper input,
+        .floating-label-wrapper select,
+        .floating-label-wrapper textarea {
+            width: 90%;
+            padding: 10px;
+           border: none;
+            border-bottom: 2px solid #ccc;
+            border-radius: 0px;
+            background-color: transparent;
+            transition: border 0.3s ease;
+        }
+
+        .floating-label-wrapper input:focus,
+        .floating-label-wrapper select:focus,
+        .floating-label-wrapper textarea:focus {
+
+            outline: none;
+        }
+
+        .full-width-wrapper {
+            flex: 100%;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .submit-btn,
+        .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: #48601C;
+            color: white;
+                transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .submit-btn:hover {
+    background-color: #3a4d16; /* Darker shade for hover */
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+        .cancel-btn {
+            background-color: #FFFBEB;
+            color: #48601C;
+            border: 1px solid #48601C;
+              transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+.cancel-btn:hover {
+    background-color: #48601C; /* Switch to green background */
+    color: white; /* Change text color to white */
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+        /* Thank You Message */
+            .thank-you-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    background-color: #48601C;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+    /* Map and Contact Info Section */
+        .map-contact-wrapper {
+            margin-top: 40px;
+            padding: 20px;
+/*            background-color: #F0F0F0;*/
+            border-radius: 10px;
+        }
+
+        .map-embed-wrapper iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .contact-cards-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-card-wrapper {
+            flex: 1;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-card-wrapper a{
+            color: #48601C;
+    text-decoration: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .form-row-wrapper {
+                flex-direction: column;
+            }
+
+            .contact-cards-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+     <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="AI Solutions Logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </nav>
+
+    <div class="container">
+        <!-- Contact Form -->
+        <section class="contact-form-wrapper">
+            <h2>Contact Us</h2>
+            <form id="contact-form">
+                <!-- Row 1: Name | Email -->
+                <div class="form-row-wrapper">
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="text" id="name" name="name" placeholder=" " required>
+                            <label for="name">Full Name</label>
+                        </div>
+                    </div>
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="email" id="email" name="email" placeholder=" " required>
+                            <label for="email">Email Address</label>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Row 2: Phone | Company -->
+                <div class="form-row-wrapper">
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="text" id="phone" name="phone" placeholder=" " required pattern="[0-9]{10}">
+                            <label for="phone">Phone Number</label>
+                        </div>
+                    </div>
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="text" id="company" name="company" placeholder=" ">
+                            <label for="company">Company Name</label>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Row 3: Country | Job Title -->
+                <div class="form-row-wrapper">
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <select id="country" name="country" required>
+                                <option value=""></option>
+                                <option value="Afghanistan">Afghanistan</option>
+    <option value="Åland Islands">Åland Islands</option>
+    <option value="Albania">Albania</option>
+    <option value="Algeria">Algeria</option>
+    <option value="American Samoa">American Samoa</option>
+    <option value="Andorra">Andorra</option>
+    <option value="Angola">Angola</option>
+    <option value="Anguilla">Anguilla</option>
+    <option value="Antarctica">Antarctica</option>
+    <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+    <option value="Argentina">Argentina</option>
+    <option value="Armenia">Armenia</option>
+    <option value="Aruba">Aruba</option>
+    <option value="Australia">Australia</option>
+    <option value="Austria">Austria</option>
+    <option value="Azerbaijan">Azerbaijan</option>
+    <option value="Bahamas">Bahamas</option>
+    <option value="Bahrain">Bahrain</option>
+    <option value="Bangladesh">Bangladesh</option>
+    <option value="Barbados">Barbados</option>
+    <option value="Belarus">Belarus</option>
+    <option value="Belgium">Belgium</option>
+    <option value="Belize">Belize</option>
+    <option value="Benin">Benin</option>
+    <option value="Bermuda">Bermuda</option>
+    <option value="Bhutan">Bhutan</option>
+    <option value="Bolivia">Bolivia (Plurinational State of)</option>
+    <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+    <option value="Botswana">Botswana</option>
+    <option value="Bouvet Island">Bouvet Island</option>
+    <option value="Brazil">Brazil</option>
+    <option value="British Indian Ocean Territory">British Indian Ocean Territory</option>
+    <option value="Darussalam">Brunei Darussalam</option>
+    <option value="Bulgaria">Bulgaria</option>
+    <option value="Burkina">Burkina Faso</option>
+    <option value="Burundi">Burundi</option>
+    <option value="Cabo Verde">Cabo Verde</option>
+    <option value="Cambodia">Cambodia</option>
+    <option value="Cameroon">Cameroon</option>
+    <option value="Canada">Canada</option>
+    <option value="Netherlands">Caribbean Netherlands</option>
+    <option value="Cayman Island">Cayman Islands</option>
+    <option value="Central African Republic">Central African Republic</option>
+    <option value="Chad">Chad</option>
+    <option value="Chile">Chile</option>
+    <option value="China">China</option>
+    <option value="Christmas Island">Christmas Island</option>
+    <option value="Cocos">Cocos (Keeling) Islands</option>
+    <option value="Colombia">Colombia</option>
+    <option value="Comoros">Comoros</option>
+    <option value="Congo">Congo</option>
+    <option value="Democratic Republic">Congo, Democratic Republic of the</option>
+    <option value="Cook Islands">Cook Islands</option>
+    <option value="Costa Rica">Costa Rica</option>
+    <option value="Croatia">Croatia</option>
+    <option value="Cuba">Cuba</option>
+    <option value="Cuba">Cuba</option>
+    <option value="Cyprus">Cyprus</option>
+    <option value="Czech Republic">Czech Republic</option>
+    <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+    <option value="Denmark">Denmark</option>
+    <option value="Djibouti">Djibouti</option>
+    <option value="Dominica">Dominica</option>
+    <option value="Dominican Republic">Dominican Republic</option>
+    <option value="Ecuador">Ecuador</option>
+    <option value="Egypt">Egypt</option>
+    <option value="Salvador">El Salvador</option>
+    <option value="Guinea">Equatorial Guinea</option>
+    <option value="Eritrea">Eritrea</option>
+    <option value="Estonia">Estonia</option>
+    <option value="Swaziland">Eswatini (Swaziland)</option>
+    <option value="Ethiopia">Ethiopia</option>
+    <option value="Malvinas">Falkland Islands (Malvinas)</option>
+    <option value="Faroe">Faroe Islands</option>
+    <option value="Fiji">Fiji</option>
+    <option value="Finland">Finland</option>
+    <option value="France">France</option>
+    <option value="Guiana">French Guiana</option>
+    <option value="Polynesia">French Polynesia</option>
+    <option value="Southern Territories">French Southern Territories</option>
+    <option value="Gabon">Gabon</option>
+    <option value="Gambia">Gambia</option>
+    <option value="Georgia">Georgia</option>
+    <option value="Germany">Germany</option>
+    <option value="Ghana">Ghana</option>
+    <option value="Gibraltar">Gibraltar</option>
+    <option value="Greece">Greece</option>
+    <option value="Greenland">Greenland</option>
+    <option value="Grenada">Grenada</option>
+    <option value="Guadeloupe">Guadeloupe</option>
+    <option value="Guam">Guam</option>
+    <option value="Guatemala">Guatemala</option>
+    <option value="Guernsey">Guernsey</option>
+    <option value="Guinea">Guinea</option>
+    <option value="Guinea-Bissau">Guinea-Bissau</option>
+    <option value="Guyana">Guyana</option>
+    <option value="Haiti">Haiti</option>
+    <option value="Heard Island and Mcdonald Islands">Heard Island and Mcdonald Islands</option>
+    <option value="Honduras">Honduras</option>
+    <option value="Hong Kong">Hong Kong</option>
+    <option value="Hungary">Hungary</option>
+    <option value="Iceland">Iceland</option>
+    <option value="India">India</option>
+    <option value="Indonesia">Indonesia</option>
+    <option value="Iran">Iran</option>
+    <option value="Iraq">Iraq</option>
+    <option value="Ireland">Ireland</option>
+    <option value="Isle of Man">Isle of Man</option>
+    <option value="Israel">Israel</option>
+    <option value="Italy">Italy</option>
+    <option value="Jamaica">Jamaica</option>
+    <option value="Japan">Japan</option>
+    <option value="Jersey">Jersey</option>
+    <option value="Jordan">Jordan</option>
+    <option value="Kazakhstan">Kazakhstan</option>
+    <option value="Kenya">Kenya</option>
+    <option value="Kiribati">Kiribati</option>
+    <option value="North Korea">Korea, North</option>
+    <option value="South Korea">Korea, </option>
+    <option value="Kosovo">Kosovo</option>
+    <option value="Kuwait">Kuwait</option>
+    <option value="Kyrgyzstan">Kyrgyzstan</option>
+    <option value="Democratic Republic">Lao People's Democratic Republic</option>
+    <option value="Latvia">Latvia</option>
+    <option value="Lebanon">Lebanon</option>
+    <option value="Lesotho">Lesotho</option>
+    <option value="Liberia">Liberia</option>
+    <option value="Libya">Libya</option>
+    <option value="Liechtenstein">Liechtenstein</option>
+    <option value="Lithuania">Lithuania</option>
+    <option value="Luxembourg">Luxembourg</option>
+    <option value="Macao">Macao</option>
+    <option value="North Macedonia">Macedonia North</option>
+    <option value="Madagascar">Madagascar</option>
+    <option value="Malawi">Malawi</option>
+    <option value="Malaysia">Malaysia</option>
+    <option value="Maldives">Maldives</option>
+    <option value="Mali">Mali</option>
+    <option value="Malta">Malta</option>
+    <option value="Marshall">Marshall Islands</option>
+    <option value="Martinique">Martinique</option>
+    <option value="Mauritania">Mauritania</option>
+    <option value="Mauritius">Mauritius</option>
+    <option value="Mayotte">Mayotte</option>
+    <option value="Mexico">Mexico</option>
+    <option value="Micronesia">Micronesia</option>
+    <option value="Moldova">Moldova</option>
+    <option value="Monaco">Monaco</option>
+    <option value="Mongolia">Mongolia</option>
+    <option value="Montenegro">Montenegro</option>
+    <option value="Montserrat">Montserrat</option>
+    <option value="Morocco">Morocco</option>
+    <option value="Morocco">Morocco</option>
+    <option value="Myanmar">Myanmar (Burma)</option>
+    <option value="Namibia">Namibia</option>
+    <option value="Nauru">Nauru</option>
+    <option value="Nepal">Nepal</option>
+    <option value="Netherlands">Netherlands</option>
+    <option value="Antilles">Netherlands Antilles</option>
+    <option value="Caledonia">New Caledonia</option>
+    <option value="New Zealand">New Zealand</option>
+    <option value="Nicaragua">Nicaragua</option>
+    <option value="Niger">Niger</option>
+    <option value="Nigeria">Nigeria</option>
+    <option value="Niue">Niue</option>
+    <option value="Norfolk">Norfolk Island</option>
+    <option value="Northern">Northern Mariana Islands</option>
+    <option value="Norway">Norway</option>
+    <option value="Oman">Oman</option>
+    <option value="Pakistan">Pakistan</option>
+    <option value="Palau">Palau</option>
+    <option value="Palestine">Palestine</option>
+    <option value="Panama">Panama</option>
+    <option value="Papua New Guinea">Papua New Guinea</option>
+    <option value="Paraguay">Paraguay</option>
+    <option value="Peru">Peru</option>
+    <option value="Philippines">Philippines</option>
+    <option value="Pitcairn">Pitcairn Islands</option>
+    <option value="Poland">Poland</option>
+    <option value="Portugal">Portugal</option>
+    <option value="Puerto">Puerto Rico</option>
+    <option value="Qatar">Qatar</option>
+    <option value="Reunion">Reunion</option>
+    <option value="Romania">Romania</option>
+    <option value="Russian">Russian Federation</option>
+    <option value="Rwanda">Rwanda</option>
+    <option value="Barthelemy">Saint Barthelemy</option>
+    <option value="Helena">Saint Helena</option>
+    <option value="Kitts and Nevis">Saint Kitts and Nevis</option>
+    <option value="Lucia">Saint Lucia</option>
+    <option value="Martin">Saint Martin</option>
+    <option value="Pierre and Miquelon">Saint Pierre and Miquelon</option>
+    <option value="Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+    <option value="Samoa">Samoa</option>
+    <option value="Marino">San Marino</option>
+    <option value="Tome and Principe">Sao Tome and Principe</option>
+    <option value="Saudi Arabia">Saudi Arabia</option>
+    <option value="Senegal">Senegal</option>
+    <option value="Serbia">Serbia</option>
+    <option value="Montenegro">Serbia and Montenegro</option>
+    <option value="Seychelles">Seychelles</option>
+    <option value="Leone">Sierra Leone</option>
+    <option value="Singapore">Singapore</option>
+    <option value="Sint Maarten">Sint Maarten</option>
+    <option value="Slovakia">Slovakia</option>
+    <option value="Slovenia">Slovenia</option>
+    <option value="Solomon">Solomon Islands</option>
+    <option value="Somalia">Somalia</option>
+    <option value="South Africa">South Africa</option>
+    <option value="South Georgia">South Georgia and the South Sandwich Islands</option>
+    <option value="South Sudan">South Sudan</option>
+    <option value="Spain">Spain</option>
+    <option value="Sri Lanka">Sri Lanka</option>
+    <option value="Sudan">Sudan</option>
+    <option value="Suriname">Suriname</option>
+    <option value="Svalbard">Svalbard and Jan Mayen</option>
+    <option value="Sweden">Sweden</option>
+    <option value="Switzerland">Switzerland</option>
+    <option value="Syria">Syria</option>
+    <option value="Taiwan">Taiwan</option>
+    <option value="Tajikistan">Tajikistan</option>
+    <option value="Tanzania">Tanzania</option>
+    <option value="Thailand">Thailand</option>
+    <option value="Timor-Leste">Timor-Leste</option>
+    <option value="Togo">Togo</option>
+    <option value="Tokelau">Tokelau</option>
+    <option value="Tonga">Tonga</option>
+    <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+    <option value="Tunisia">Tunisia</option>
+    <option value="Turkey">Turkey (Türkiye)</option>
+    <option value="Turkmenistan">Turkmenistan</option>
+    <option value="Turks and Caicos">Turks and Caicos Islands</option>
+    <option value="Tuvalu">Tuvalu</option>
+    <option value="U.S. Outlying">U.S. Outlying Islands</option>
+    <option value="Uganda">Uganda</option>
+    <option value="Ukraine">Ukraine</option>
+    <option value="UAE">United Arab Emirates</option>
+    <option value="Uk">United Kingdom</option>
+    <option value="US">United States</option>
+    <option value="Uruguay">Uruguay</option>
+    <option value="Uzbekistan">Uzbekistan</option>
+    <option value="Vanuatu">Vanuatu</option>
+    <option value="Vatican City">Vatican City Holy See</option>
+    <option value="Venezuela">Venezuela</option>
+    <option value="Vietnam">Vietnam</option>
+    <option value="Virgin, British">Virgin Islands, British</option>
+    <option value="Virgin, US">Virgin Islands, U.S</option>
+    <option value="Wallis">Wallis and Futuna</option>
+    <option value="Western Sahara">Western Sahara</option>
+    <option value="Yemen">Yemen</option>
+    <option value="Zambia">Zambia</option>
+    <option value="Zimbabwe">Zimbabwe</option>
+                            </select>
+                            <label for="country">Country</label>
+                        </div>
+                    </div>
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="text" id="job-title" name="job-title" placeholder=" ">
+                            <label for="job-title">Job Title</label>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Row 4: Job Description -->
+                <div class="form-row-wrapper">
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <textarea id="job-description" name="job-description" placeholder=" "></textarea>
+                            <label for="job-description">Job Description</label>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Row 5: Services Checkbox -->
+                <!-- <div class="form-row-wrapper">
+                    <div class="checkbox-group">
+                        <h3>Service</h3><br>
+                        <label><input type="checkbox" name="service[]" value="crm"> CRM Solutions</label>
+                        <label><input type="checkbox" name="service[]" value="cms"> CMS Solutions</label>
+                        <label><input type="checkbox" name="service[]" value="erp"> ERP Services</label>
+                        <label><input type="checkbox" name="service[]" value="marketing"> Digital Marketing</label>
+                        <label><input type="checkbox" name="service[]" value="pwa"> PWA Development</label>
+                        <label><input type="checkbox" name="service[]" value="other"> Other</label>
+                    </div>
+                </div> -->
+        
+                <!-- Row 6: Timeline and Budget -->
+                <!-- <div class="form-row-wrapper">
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="date" id="timeline" name="timeline">
+                            <label for="timeline">Timeline (Optional)</label>
+                        </div>
+                    </div>
+                    <div class="form-group-wrapper">
+                        <div class="floating-label-wrapper">
+                            <input type="number" id="budget" name="budget" min="50" placeholder=" ">
+                            <label for="budget">Budget (Minimum $50) (Optional)</label>
+                        </div>
+                    </div>
+                </div>
+         -->
+                <!-- Buttons -->
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Submit</button>
+                    <button type="reset" class="cancel-btn">Cancel</button>
+                </div>
+        
+                <!-- Form Message Section -->
+                <div id="form-message" class="error-message"></div>
+            </form>
+        </section>
+
+  <!-- Map and Contact Info -->
+        <section class="map-contact-wrapper">
+            <h2>Keep in Touch with Us</h2>
+            <div class="map-embed-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2289.1234567890123!2d-1.56789!3d54.98765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487e7c9f1a1a1a1b%3A0x1a1a1a1a1a1a1a1a!2sSunderland+University!5e0!3m2!1sen!2suk!4v1234567890123!5m2!1sen!2suk"></iframe>
+            </div>
+            <div class="contact-cards-wrapper">
+                <!-- Phone Card -->
+                <div class="contact-card-wrapper">
+                    <img src="img/phone.png" alt="Phone Icon" class="contact-icon">
+                    <p>Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+                </div>
+                <!-- Email Card -->
+                <div class="contact-card-wrapper">
+                    <img src="img/email.png" alt="Email Icon" class="contact-icon">
+                    <p>Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+                </div>
+                <!-- Location Card -->
+                <div class="contact-card-wrapper">
+                    <img src="img/location.png" alt="Location Icon" class="contact-icon">                  
+                    <p> Location: Sunderland, United Kingdom</p>
+                </div>
+            </div>
+        </section>
+    </div>
+       <!-- Chatbot Icon and Chatbox -->
+    <div class="chatbot-icon" onclick="toggleChatbox()">
+        <img src="img/chat.png" alt="AI Chatbot">
+    </div>
+    <div class="chatbox" id="chatbox">
+    <div class="chatbox-header">
+        <img src="img/chat.png" alt="AI Chatbot" width="50px" height="50px">
+        <h3>AI Chatbot</h3>
+        <button onclick="toggleChatbox()">×</button>
+    </div>
+    <div class="chatbox-body" id="chatbox-body">
+        <!-- Chat messages will appear here -->
+    </div>
+    <div class="chatbox-input">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+<script src="script.js"></script>
+
+    <!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <!-- Address Section -->
+        <div class="footer-section">
+            <h3>Address</h3>
+            <p>Sunderland<br>United Kingdom</p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+
+            <p>Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+            <p>Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+        </div>
+
+        <!-- Services Section -->
+        <div class="footer-section">
+            <h3>Industries</h3>
+            <ul>
+                <li>Healthcare</li>
+                <li>finace</li>
+                <li>Retail & E-commerce</li>
+                <li>Manufacturing</li>
+                <li>Education</li>
+            </ul>
+        </div>
+
+        <!-- Quick Menu Section -->
+        <div class="footer-section">
+            <h3>Quick Menu</h3>
+            <ul>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+    <!-- Copyright and Office Location -->
+    <div class="footer-bottom">
+        <p>©2025 Ai Solutions Limited is a company registered in Sunderland</p>
+    </div>
+</footer>
+  <!-- JavaScript for Shortcut Key -->
+  <script>
+    document.addEventListener('keydown', function (event) {
+        // Check for Alt + A
+        if (event.altKey && event.key === 'A') {
+            // Redirect to the admin panel
+            window.location.href = 'admin.html'; // Replace with your admin panel URL
+        }
+    });
+    const selectID = document.getElementById("country");
+const selectedOption = selectID.options[selectID.selectedIndex];
+
+// Get selected text
+const selectedText = selectedOption.text;
+selectedText = $("#country option:selected").text();
+
+// Get data attribute
+const dataValue = selectedOption.getAttribute("data-values");
+dataValue = $("#country option:selected").data("values");
+const dataMultipleValue = selectedOption.getAttribute("data-values").split(',');
+
+</script>
+
+</body>
+</html>

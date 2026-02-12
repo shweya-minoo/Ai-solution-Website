@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solutions Transforming Industries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FFFBEB;
+            color: #48601C;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Quantico', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .headline {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .headline h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .headline p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .specialization {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .specialization h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .specialization p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .specialization button {
+            background-color: #48601C;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .specialization button:hover {
+            background-color: #3a4d16;
+        }
+
+        .industries-solutions {
+            margin-bottom: 60px;
+        }
+
+        .industries-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .industry-post {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: #fff;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .industry-post img {
+            width: 40%;
+            height: auto;
+            border-radius: 50px;
+        }
+
+        .industry-post .content {
+            padding: 20px;
+            width: 60%;
+        }
+
+        .industry-post h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .industry-post p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .industry-post:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        @media (max-width: 768px) {
+            .industry-post {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+
+            .industry-post img {
+                width: 100%;
+                border-radius: 20px 20px 0 0;
+            }
+
+            .industry-post .content {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .industry-post:nth-child(even) {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Specialization Section -->
+        <div class="specialization">
+            <h2>What We Specialize In</h2>
+            <p>At AI-Solutions, we specialize in delivering cutting-edge AI-powered software solutions tailored to enhance business efficiency, improve user experiences, and drive digital transformation. Our expertise spans across multiple industries, offering innovative and scalable solutions designed to meet your unique needs.</p>
+            <button>Get a Service</button>
+        </div>
+
+        <!-- Industries We Serve & Our Solutions Section -->
+        <div class="industries-solutions">
+            <h2 class="headline">Industries We Serve & Our Solutions</h2>
+            <div class="industries-grid">
+                <!-- Post 1: Retail & E-Commerce -->
+                <div class="industry-post">
+                    <img src="retail-image.jpg" alt="Retail & E-Commerce">
+                    <div class="content">
+                        <h3>Retail & E-Commerce</h3>
+                        <p>Our e-commerce solutions offer scalable and AI-powered solutions for retail and e-commerce. They include fully optimized online stores with AI-powered recommendations, custom software development for CRM, order management, and customer analytics, UI/UX design services for visually appealing shopping experiences, and regular maintenance and support for regular updates, bug fixes, and performance monitoring.</p>
+                    </div>
+                </div>
+
+                <!-- Post 2: Education & E-Learning -->
+                <div class="industry-post">
+                    <div class="content">
+                        <h3>Education & E-Learning</h3>
+                        <p>Our solutions for education include custom software development, app development, UI/UX design services, and maintenance and support. We offer AI-powered tutors, virtual learning assistants, custom Learning Management Systems, automated grading and analytics tools, and engaging e-learning mobile apps for interactive education. We also provide regular software updates and data security.</p>
+                    </div>
+                    <img src="education-image.jpg" alt="Education & E-Learning">
+                </div>
+
+                <!-- Post 3: Customer Service & Call Center -->
+                <div class="industry-post">
+                    <img src="customer-service-image.jpg" alt="Customer Service & Call Center">
+                    <div class="content">
+                        <h3>Customer Service & Call Center</h3>
+                        <p>AI-powered customer engagement and support include chatbots, sentiment analysis, call routing, and self-service portals. Our customer service solutions include custom software development, mobile app development, UI/UX design services, and 24/7 technical support. We offer AI-powered chat and call management platforms, user-friendly interfaces, and 24/7 technical support for efficient issue resolution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

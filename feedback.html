@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - AI Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        h1, h2, h3 {
+            font-family: 'Quantico', sans-serif;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feedback-item {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-item .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feedback-item .testimonial {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .feedback-item .customer-name {
+            font-weight: bold;
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .form-section img {
+            width: 500px;
+            height: 500px;
+            margin-left: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .feedback-form {
+            border: 1px solid #48601C;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 90%;
+            padding: 10px;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            font-size: 1rem;
+            background-color: transparent;
+            outline: none;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1rem;
+            color: #999;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: #48601C;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .star-rating span {
+            font-size: 1.5rem;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .star-rating span.active {
+            color: #FFD700;
+        }
+
+        .feedback-form button {
+            background-color: #48601C;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .feedback-form button:hover {
+            background-color: #3a4d16;
+        }
+
+        .benefits-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .benefits-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .benefits-section ul li {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-section button {
+            background-color: #48601C;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .cta-section button:hover {
+            background-color: #3a4d16;
+        }
+        /* Thank You Box Styles */
+.thank-you-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #48601C; /* Your brand color */
+    color: #fff;
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    opacity: 0; /* Initially hidden */
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: 1000; /* Ensure it appears above other content */
+}
+
+.thank-you-box.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .form-section {
+                grid-template-columns: 1fr;
+            }
+
+            .feedback-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+         <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="AI Solutions Logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="feedback.html" class="active">Feedback</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </nav>
+
+    <!-- Body Content -->
+<div class="container">
+        <!-- Headline and Subtext -->
+        <section>
+            <h1>Your Feedback Helps Us Grow!</h1>
+            <p>We value your opinions and experiences with our AI solutions. Share your thoughts to help us improve!</p>
+        </section>
+
+        <!-- Customer Feedback & Ratings -->
+        <section>
+            <h2>Customer Feedback & Ratings</h2>
+            <div class="feedback-grid" id="feedback-grid">
+                <div class="feedback-item">
+                    <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                    <div class="testimonial">“AI-Solutions transformed our workflow! Highly recommended.”</div>
+                    <div class="customer-name">John D., TechCorp</div>
+                </div>
+                <div class="feedback-item">
+                    <div class="stars">⭐ ⭐ ⭐ ⭐</div>
+                    <div class="testimonial">“Great customer support and innovative solutions.”</div>
+                    <div class="customer-name">Sarah M., FinTech Co.</div>
+                </div>
+                <div class="feedback-item">
+                    <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                    <div class="testimonial">“Seamless automation, our team productivity increased by 40%.”</div>
+                    <div class="customer-name">Alex P., RetailAI</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit Your Feedback -->
+        <section class="form-section">
+            <img src="img/rbt3.png" alt="AI Solutions">
+            <div class="feedback-form">
+                <h2>Submit Your Feedback</h2>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <input type="text" id="full-name" placeholder=" ">
+                        <label for="full-name">Full Name (Optional)</label>
+                    </div>
+                    <div class="form-group">
+              <!--           <input type="email" id="email" placeholder=" ">
+                        <label for="email">Email (Optional, for follow-ups)</label> -->
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="company-name" placeholder=" " required>
+                        <label for="company-name">Company Name</label>
+                    </div>
+                    <div class="star-rating">
+                        <span data-value="1">☆</span>
+                        <span data-value="2">☆</span>
+                        <span data-value="3">☆</span>
+                        <span data-value="4">☆</span>
+                        <span data-value="5">☆</span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder=" " rows="5" required></textarea>
+                        <label for="message">Message (User testimonial or feedback)</label>
+                    </div>
+                    <button type="button" onclick="submitFeedback()">Submit</button>
+                </form>
+            </div>
+        </section>
+<!-- Thank You Box -->
+<div id="thank-you-box" class="thank-you-box">
+    <p>Thank you for your feedback!</p>
+</div>
+        <!-- Why Your Feedback Matters -->
+        <section class="benefits-section">
+            <h2>Why Your Feedback Matters</h2>
+            <ul>
+                <li>💡 Helps us improve our AI solutions</li>
+                <li>💬 Supports future customers in making informed decisions</li>
+                <li>🏆 Recognizes our team’s hard work</li>
+            </ul>
+        </section>
+    </div>
+
+       <!-- Chatbot Icon and Chatbox -->
+    <div class="chatbot-icon" onclick="toggleChatbox()">
+        <img src="img/chat.png" alt="AI Chatbot">
+    </div>
+    <div class="chatbox" id="chatbox">
+    <div class="chatbox-header">
+        <img src="img/chat.png" alt="AI Chatbot" width="50px" height="50px">
+        <h3>AI Chatbot</h3>
+        <button onclick="toggleChatbox()">×</button>
+    </div>
+    <div class="chatbox-body" id="chatbox-body">
+        <!-- Chat messages will appear here -->
+    </div>
+    <div class="chatbox-input">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+
+<script src="chatbot.js"></script>
+
+    <!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <!-- Address Section -->
+        <div class="footer-section">
+            <h3>Address</h3>
+            <p>Sunderland<br>United Kingdom</p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📧 Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+            <p>📞 Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+        </div>
+
+        <!-- Services Section -->
+        <div class="footer-section">
+            <h3>Industries</h3>
+            <ul>
+                <li>Healthcare</li>
+                <li>finace</li>
+                <li>Retail & E-commerce</li>
+                <li>Manufacturing</li>
+                <li>Education</li>
+            </ul>
+        </div>
+
+        <!-- Quick Menu Section -->
+        <div class="footer-section">
+            <h3>Quick Menu</h3>
+            <ul>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+
+    <!-- Copyright and Office Location -->
+    <div class="footer-bottom">
+        <p>©2025 Ai Solutions Limited is a company registered in Sunderland</p>
+    </div>
+</footer>
+<script>
+  // Star Rating Interaction
+const stars = document.querySelectorAll('.star-rating span');
+let selectedRating = 0;
+
+stars.forEach(star => {
+    star.addEventListener('click', () => {
+        selectedRating = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < selectedRating; i++) {
+            stars[i].classList.add('active');
+        }
+    });
+});
+
+// Submit Feedback Function
+async function submitFeedback() {
+    // Get form values
+    const fullName = document.getElementById('full-name').value || 'Anonymous';
+    const companyName = document.getElementById('company-name').value || '';
+    const message = document.getElementById('message').value;
+    const rating = selectedRating;
+
+    // Validate message and rating
+    if (!message || rating === 0) {
+        alert("Please provide a message and select a star rating.");
+        return;
+    }
+
+    // Send data to the backend
+    try {
+        const response = await fetch('http://localhost:5000/api/feedback', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ fullName, companyName, message, rating }),
+        });
+
+        if (response.ok) {
+            // Show the Thank You box
+            showThankYouBox();
+
+            // Reset form
+            document.getElementById('feedback-form').reset();
+            stars.forEach(star => star.classList.remove('active'));
+            selectedRating = 0;
+
+            // Refresh the feedback list
+            fetchFeedbacks();
+        } else {
+            alert('Failed to submit feedback. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to submit feedback. Please try again.');
+    }
+}
+
+// Show Thank You Box
+function showThankYouBox() {
+    const thankYouBox = document.getElementById('thank-you-box');
+    thankYouBox.classList.add('show'); // Show the box
+
+    // Hide the box after 3 seconds
+    setTimeout(() => {
+        thankYouBox.classList.remove('show');
+    }, 3000);
+}
+// Fetch Feedbacks
+async function fetchFeedbacks() {
+    try {
+        const response = await fetch('http://localhost:5000/api/feedbacks');
+        const feedbacks = await response.json();
+        const feedbackGrid = document.getElementById('feedback-grid');
+
+        // Get the IDs of existing feedbacks to avoid duplicates
+        const existingFeedbackIds = new Set();
+        feedbackGrid.querySelectorAll('.feedback-item').forEach(item => {
+            const feedbackId = item.getAttribute('data-id'); // Assuming each feedback has a unique ID
+            if (feedbackId) {
+                existingFeedbackIds.add(feedbackId);
+            }
+        });
+
+        // Add new feedbacks to the grid
+        feedbacks.forEach(feedback => {
+            if (!existingFeedbackIds.has(feedback._id)) { // Check if feedback already exists
+                const newFeedback = document.createElement('div');
+                newFeedback.classList.add('feedback-item');
+                newFeedback.setAttribute('data-id', feedback._id); // Add a unique ID to the feedback card
+                newFeedback.innerHTML = `
+                    <div class="stars">${'⭐'.repeat(feedback.rating)}</div>
+                    <div class="testimonial">“${feedback.message}”</div>
+                    <div class="customer-name">${feedback.fullName}${feedback.companyName ? `, ${feedback.companyName}` : ''}</div>
+                `;
+                feedbackGrid.appendChild(newFeedback);
+            }
+        });
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+// Fetch feedbacks when the page loads
+document.addEventListener('DOMContentLoaded', fetchFeedbacks);
+
+// Scroll to Form Function
+function scrollToForm() {
+    document.querySelector('.feedback-form').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+  <!-- JavaScript for Shortcut Key -->
+  <script>
+    document.addEventListener('keydown', function (event) {
+        // Check for Alt + A
+        if (event.altKey && event.key === 'A') {
+            // Redirect to the admin panel
+            window.location.href = 'admin.html'; // Replace with your admin panel URL
+        }
+    });
+</script>
+
+</body>
+</html>

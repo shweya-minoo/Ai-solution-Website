@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - AI Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-family: 'Quantico', sans-serif;
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      margin: 10px 0 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      font-family: 'Quantico', sans-serif;
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    .service-card p {
+      font-size: 1rem;
+      margin: 10px 0 20px;
+    }
+
+/*    .service-card a {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #48601C;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 500;
+    }*/
+
+    .get-started {
+      display: flex;
+      align-items: center;
+      gap: 250px;
+      margin-bottom: 40px;
+    }
+
+    .get-started img {
+      margin-left: 50px;
+      width: 300px;
+      height: 375px;
+      border-radius: 10px;
+    }
+
+    .get-started .content {
+      max-width: 50%;
+    }
+
+    .get-started h2 {
+      font-family: 'Quantico', sans-serif;
+      font-size: 2rem;
+      margin: 0 0 20px;
+    }
+
+    .get-started a {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #48601C;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .get-started {
+        flex-direction: column;
+      }
+
+      .get-started img,
+      .get-started .content {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .header p {
+        font-size: 1rem;
+      }
+    }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+         <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="AI Solutions Logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </nav>
+
+    <!-- Body Content -->
+    <div class="container">    
+    <div class="header">
+      <h1>Our AI Software Services</h1>
+      <p>Explore our specialized AI services designed to optimize business operations and enhance digital employee experiences.</p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid">
+        <div class="service-card">
+        <img src="img/rpa.png" alt="RPA Icon">
+        <h3>AI Chatbot Development</h3>
+        <p>We build intelligent chatbots using Natural Language Processing (NLP) and machine learning to automate customer interactions, reduce response times, and improve user satisfaction</p>
+        
+      </div>
+      <div class="service-card">
+        <img src="img/vr.png" alt="AI Chatbots Icon">
+        <h3> Virtual Assistant Development</h3>
+        <p>We create AI-powered virtual assistants to support employees, automate routine tasks, and enhance productivity across your organization.</p>
+        
+      </div>
+      
+      <div class="service-card">
+        <img src="img/cad.png" alt="Custom AI Development Icon">
+        <h3>AI-Powered Process Automation</h3>
+        <p>We automate repetitive and time-consuming tasks using AI, streamlining workflows, reducing errors, and boosting operational efficiency</p>
+        
+      </div>
+      <div class="service-card">
+        <img src="img/ml.png" alt="Machine Learning Integration Icon">
+        <h3>Fraud Detection Systems</h3>
+        <p>We design AI-powered fraud detection systems to identify and prevent fraudulent activities in real-time, ensuring secure transactions and data protection</p>
+        
+      </div>
+      <div class="service-card">
+        <img src="img/nlp.png" alt="NLP Icon">
+        <h3>Natural Language Processing (NLP)</h3>
+        <p>Enhance communication with AI-powered text and speech analysis.</p>
+        
+      </div>
+      
+      <div class="service-card">
+        <img src="img/da.png" alt="AI for Data Analytics Icon">
+        <h3>Predictive Analytics Solutions</h3>
+        <p>We develop advanced predictive analytics tools that analyze data trends, forecast outcomes, and provide actionable insights to drive smarter business decisions.</p>
+        
+      </div>
+    <div class="service-card">
+        <img src="img/ac.png" alt="AI Consulting Icon">
+        <h3>AI-Driven Personalization Tools</h3>
+        <p>We build AI solutions that deliver personalized experiences for customers, from tailored product recommendations to dynamic marketing campaigns/p>
+        
+      </div>
+
+       <div class="service-card">
+        <img src="img/ac.png" alt="AI Consulting Icon">
+        <h3>AI for Supply Chain Optimization</h3>
+        <p>We provide AI tools to optimize supply chain operations, including demand forecasting, inventory management, and logistics planning</p>
+        
+      </div>
+    </div>
+
+    <!-- Get Started Section -->
+    <div class="get-started">
+      <img src="img/service.png" alt="AI Technology Image">
+      <div class="content">
+        <h2>Transform your business with AI-powered services.</h2>
+        <p>Let’s create something amazing together!</p>
+        <a href="contact.html">Book a Consultation</a>
+      </div>
+    </div>
+    </div>
+
+    <!-- Chatbot Icon and Chatbox -->
+    <div class="chatbot-icon" onclick="toggleChatbox()">
+        <img src="img/chat.png" alt="AI Chatbot">
+    </div>
+    <div class="chatbox" id="chatbox">
+    <div class="chatbox-header">
+        <img src="img/chat.png" alt="AI Chatbot" width="50px" height="50px">
+        <h3>AI Chatbot</h3>
+        <button onclick="toggleChatbox()">×</button>
+    </div>
+    <div class="chatbox-body" id="chatbox-body">
+        <!-- Chat messages will appear here -->
+    </div>
+    <div class="chatbox-input">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+
+    <!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <!-- Address Section -->
+        <div class="footer-section">
+            <h3>Address</h3>
+            <p>Sunderland<br>United Kingdom</p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📧 Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+            <p>📞 Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+        </div>
+
+        <!-- Services Section -->
+        <div class="footer-section">
+          <h3>Industries</h3>
+          <ul>
+              <li>Healthcare</li>
+              <li>finace</li>
+              <li>Retail & E-commerce</li>
+              <li>Manufacturing</li>
+              <li>Education</li>
+          </ul>
+      </div>
+
+      <!-- Quick Menu Section -->
+      <div class="footer-section">
+          <h3>Quick Menu</h3>
+          <ul>
+              <li><a href="solutions.html">Solutions</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="feedback.html">Feedback</a></li>
+              <li><a href="blog.html">Blogs</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+      </div>
+
+    <!-- Copyright and Office Location -->
+    <div class="footer-bottom">
+        <p>©2025 Ai Solutions Limited is a company registered in Sunderland</p>
+    </div>
+</footer>
+  <!-- JavaScript for Shortcut Key -->
+  <script>
+    document.addEventListener('keydown', function (event) {
+        // Check for Alt + A
+        if (event.altKey && event.key === 'A') {
+            // Redirect to the admin panel
+            window.location.href = 'admin.html'; // Replace with your admin panel URL
+        }
+    });
+</script>
+
+</body>
+</html>

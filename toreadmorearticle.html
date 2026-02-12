@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+    /* Fixed Navigation Bar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #48601C;
+    position: fixed; /* Fixed at the top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 20px;
+    z-index: 1000; /* Ensure it stays on top */
+    height: 80px; /* Set a fixed height for the nav */
+}
+
+nav .logo img {
+    height: 80px; /* Adjusted for smaller screens */
+    width: 80px; /* Adjusted for smaller screens */
+}
+
+nav .nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav .nav-links li {
+    margin-right: 15px; /* Reduced margin for smaller screens */
+}
+
+nav .nav-links a {
+    color: #FFFBEB;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    padding: 5px 0;
+    font-size: 1rem; /* Base font size */
+}
+
+nav .nav-links a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background-color: #FFFBEB;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s;
+}
+
+nav .nav-links a:hover::after,
+nav .nav-links a.active::after {
+    width: 100%;
+}
+
+nav .contact-btn {
+    background-color: #FFFBEB;
+    color: #48601C;
+    padding: 8px 16px; /* Adjusted padding for smaller screens */
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 0.9rem; /* Smaller font size for smaller screens */
+}
+
+nav .contact-btn:hover {
+    background-color: #48601C;
+    color: #FFFBEB;
+    border: 1px solid #FFFBEB;
+}
+
+/* Fixed Navigation Bar (Below the Fixed Nav) */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    position: fixed; /* Fixed below the nav */
+    top: 80px; /* Position it below the fixed nav */
+    left: 0;
+    width: 100%;
+    z-index: 999; /* Ensure it stays below the fixed nav */
+    height: 60px; /* Set a fixed height for the nav-bar */
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: #48601C;
+    font-size: 1rem; /* Base font size */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-bar a:hover {
+    background-color: #48601C;
+    color: #e9ecef;
+}
+
+.nav-bar .nav-group {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+    gap: 10px;
+}
+
+.nav-bar .nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #ccc;
+    margin: 0 10px;
+}
+
+/* Body Padding to Prevent Overlap */
+body {
+    padding-top: 140px; /* Adjusted to account for both nav and nav-bar */
+}
+
+/* Article Content */
+.article-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.article-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.article-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.article-content p {
+    font-size: 1.1rem;
+    color: #48601C;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    /* Adjust nav for smaller screens */
+    nav {
+        padding: 10px;
+        height: 60px; /* Reduced height for smaller screens */
+    }
+
+    nav .logo img {
+        height: 60px; /* Smaller logo for smaller screens */
+        width: 60px;
+    }
+
+    nav .nav-links {
+        display: none; /* Hide nav links on smaller screens */
+    }
+
+    nav .contact-btn {
+        padding: 6px 12px; /* Smaller padding for smaller screens */
+        font-size: 0.8rem; /* Smaller font size for smaller screens */
+    }
+
+    /* Adjust nav-bar for smaller screens */
+    .nav-bar {
+        top: 60px; /* Adjusted to match the reduced nav height */
+        height: 50px; /* Reduced height for smaller screens */
+        padding: 10px;
+    }
+
+    .nav-bar a {
+        font-size: 0.9rem; /* Smaller font size for smaller screens */
+        padding: 6px 10px; /* Smaller padding for smaller screens */
+    }
+
+    .nav-bar .nav-divider {
+        margin: 0 5px; /* Reduced margin for smaller screens */
+    }
+
+    /* Adjust body padding for smaller screens */
+    body {
+        padding-top: 110px; /* Adjusted to account for reduced nav and nav-bar heights */
+    }
+
+    /* Adjust article content for smaller screens */
+    .article-content {
+        padding: 20px 10px;
+    }
+
+    .article-content h1 {
+        font-size: 2rem; /* Smaller heading for smaller screens */
+    }
+
+    .article-content p {
+        font-size: 1rem; /* Smaller text for smaller screens */
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo.png" alt="AI Solutions Logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </nav>
+
+    <!-- Second Navigation Bar -->
+    <div class="nav-bar">
+        <!-- Back to Blog Button (Left Side) -->
+        <a href="blog.html">
+            <span>Back to Blog</span>
+        </a>
+
+        <!-- Previous and Next Buttons (Right Side) -->
+        <div class="nav-group">
+            <a href="#" id="prev-button">
+                <span>Prev</span>
+            </a>
+            <div class="nav-divider"></div>
+            <a href="#" id="next-button">
+                <span>Next</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-content" id="article-content">
+        <!-- Content will be dynamically inserted here -->
+    </div>
+
+    <!-- Chatbot Icon and Chatbox -->
+    <div class="chatbot-icon" onclick="toggleChatbox()">
+        <img src="img/chat.png" alt="AI Chatbot">
+    </div>
+    <div class="chatbox" id="chatbox">
+        <div class="chatbox-header">
+            <img src="img/chat.png" alt="AI Chatbot" width="50px" height="50px">
+            <h3>AI Chatbot</h3>
+            <button onclick="toggleChatbox()">×</button>
+        </div>
+        <div class="chatbox-body" id="chatbox-body">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="chatbox-input">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Address Section -->
+            <div class="footer-section">
+                <h3>Address</h3>
+                <p>Sunderland<br>United Kingdom</p>
+            </div>
+
+            <!-- Contact Us Section -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 Email: <a href="mailto:contact@ai-solutions.com">contact@ai-solutions.com</a></p>
+                <p>📞 Phone: <a href="tel:+441346257980">+44 1346 257 980</a></p>
+            </div>
+
+            <!-- Services Section -->
+            <div class="footer-section">
+                <h3>Industries</h3>
+                <ul>
+                    <li>Healthcare</li>
+                    <li>Finance</li>
+                    <li>Retail & E-commerce</li>
+                    <li>Manufacturing</li>
+                    <li>Education</li>
+                </ul>
+            </div>
+
+            <!-- Quick Menu Section -->
+            <div class="footer-section">
+                <h3>Quick Menu</h3>
+                <ul>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Copyright and Office Location -->
+            <div class="footer-bottom">
+                <p>©2025 Ai Solutions Limited is a company registered in Sunderland</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Array of blog posts
+        const blogPosts = [
+            {
+                id: 1,
+                title: "The Future of AI in Business",
+                date: "January 15, 2025",
+                image: "img/blog4.jpg",
+                content: `
+                    <p>Artificial Intelligence (AI) is no longer a futuristic concept—it’s here, and it’s transforming the way businesses operate. From automating repetitive tasks to providing actionable insights, AI is revolutionizing industries and boosting productivity like never before.</p>
+                    <p><strong>How AI is Revolutionizing Industries</strong></p>
+                    <p><strong>Automation:</strong> AI-powered tools are streamlining workflows, reducing manual effort, and cutting operational costs. For example, businesses are using AI chatbots to handle customer inquiries, freeing up human agents for more complex tasks.</p>
+                    <p><strong>Data-Driven Decisions:</strong> With predictive analytics, businesses can make smarter decisions by analyzing trends, forecasting demand, and identifying opportunities.</p>
+                    <p><strong>Personalization:</strong> AI is enabling hyper-personalized experiences for customers, from tailored product recommendations to customized marketing campaigns.</p>
+                    <p><strong>The Role of AI-Solutions</strong></p>
+                    <p>At AI-Solutions, we’re at the forefront of this transformation. Our AI-driven tools, such as virtual assistants and predictive analytics platforms, are helping businesses across industries unlock their full potential. Whether you’re a small startup or a large enterprise, our solutions are designed to scale with your needs.</p>
+                    <p>The future of AI in business is bright, and we’re excited to be part of this journey. Stay tuned for more updates on how AI is shaping the world of work!</p>
+                `
+            },
+            {
+                id: 2,
+                title: "AI-Solutions Wins Innovation Award",
+                date: "December 20, 2024",
+                image: "img/blog5.jpg",
+                content: `
+                    <p>We’re thrilled to announce that AI-Solutions has been honored with the 2024 Innovation Award for our groundbreaking AI-driven software solutions! This recognition is a testament to our commitment to pushing the boundaries of what’s possible with artificial intelligence.</p>
+                    <p><strong>What This Award Means</strong></p>
+                    <p>The Innovation Award celebrates companies that are driving change and delivering impactful solutions. For us, it’s a validation of our mission to make AI accessible and practical for businesses of all sizes.</p>
+                    <p><strong>Our Winning Solutions</strong></p>
+                    <p><strong>AI Virtual Assistants:</strong> Helping businesses automate tasks and improve employee productivity.</p>
+                    <p><strong>Predictive Analytics Tools:</strong> Enabling data-driven decision-making for better outcomes.</p>
+                    <p><strong>Affordable Prototyping Services:</strong> Allowing businesses to test and validate AI ideas quickly and cost-effectively.</p>
+                    <p><strong>Thank You!</strong></p>
+                    <p>We couldn’t have achieved this without the support of our incredible team, partners, and clients. This award is as much yours as it is ours. Here’s to continued innovation and success in 2025 and beyond!</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Upcoming AI-Powered Project",
+                date: "July 4, 2025",
+                image: "img/blog6.jpg",
+                content: `
+                    <p>We’re excited to give you a sneak peek into our upcoming AI-driven automation project! This initiative is set to redefine how businesses approach efficiency and productivity.</p>
+                    <p><strong>What to Expect</strong></p>
+                    <p><strong>Advanced Automation:</strong> Our new project will leverage cutting-edge AI to automate complex workflows, reducing manual effort and errors.</p>
+                    <p><strong>Seamless Integration:</strong> Designed to integrate with existing systems, this solution will be easy to adopt and scale.</p>
+                    <p><strong>Real-Time Insights:</strong> Businesses will gain access to real-time analytics, enabling faster and smarter decision-making.</p>
+                    <p><strong>Why This Matters</strong></p>
+                    <p>In today’s fast-paced world, businesses need tools that can keep up with their demands. Our upcoming project is all about empowering businesses to do more with less, driving growth and innovation.</p>
+                    <p>Stay tuned for more updates as we get closer to the launch date!</p>
+                `
+            },
+            {
+                id: 4,
+                title: "AI in Healthcare",
+                date: "August 10, 2025",
+                image: "img/blog7.jpg",
+                content: `
+                    <p>The healthcare industry is undergoing a transformation, thanks to the power of artificial intelligence. From improving patient care to streamlining administrative tasks, AI is revolutionizing healthcare in ways we never thought possible.</p>
+                    <p><strong>How AI is Transforming Healthcare</strong></p>
+                    <p><strong>Diagnostics:</strong> AI-powered tools are helping doctors diagnose diseases faster and more accurately. For example, machine learning algorithms can analyze medical images to detect conditions like cancer at an early stage.</p>
+                    <p><strong>Virtual Health Assistants:</strong> AI chatbots and virtual assistants are providing 24/7 support to patients, answering questions, and even triaging symptoms.</p>
+                    <p><strong>Predictive Analytics:</strong> Hospitals are using AI to predict patient outcomes, optimize resource allocation, and reduce costs.</p>
+                    <p><strong>AI-Solutions in Healthcare</strong></p>
+                    <p>At AI-Solutions, we’re proud to be part of this transformation. Our AI-driven tools are helping healthcare providers deliver better care, improve efficiency, and save lives.</p>
+                    <p>The future of healthcare is here, and AI is leading the way. Let’s build a healthier world together!</p>
+                `
+            }
+        ];
+
+        // Get the article ID from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        let articleId = parseInt(urlParams.get('id'));
+
+        // Display the article content
+        const articleContent = document.getElementById('article-content');
+        function displayArticle(id) {
+            const article = blogPosts.find(post => post.id === id);
+            if (article) {
+                articleContent.innerHTML = `
+                    <img src="${article.image}" alt="${article.title}">
+                    <h1>${article.title}</h1>
+                    <p><strong>Date:</strong> ${article.date}</p>
+                    ${article.content}
+                `;
+            } else {
+                articleContent.innerHTML = `<p>Article not found.</p>`;
+            }
+        }
+
+        // Initial display
+        displayArticle(articleId);
+
+        // Previous and Next Button Functionality
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+
+        prevButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (articleId > 1) {
+                articleId--;
+                displayArticle(articleId);
+                window.history.pushState({}, '', `toreadmorearticle.html?id=${articleId}`);
+            }
+        });
+
+        nextButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (articleId < blogPosts.length) {
+                articleId++;
+                displayArticle(articleId);
+                window.history.pushState({}, '', `toreadmorearticle.html?id=${articleId}`);
+            }
+        });
+    </script>
+</body>
+</html>
